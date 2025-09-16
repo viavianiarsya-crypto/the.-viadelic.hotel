@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE VIA DULCIS HOTEL</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #d63031, #e74c3c);
+            border-radius: 6px;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            box-shadow: 0 2px 8px rgba(170, 27, 27, 0.3);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-item {
+            color: #d63031;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover {
+            color: #b71c1c;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .currency {
+            color: #d63031;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .nav-link {
+            color: #d63031;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #b71c1c;
+        }
+
+        .login-btn {
+            background: linear-gradient(135deg, #d63031, #e74c3c);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(214,48,49,0.3);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(214,48,49,0.4);
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #d63031;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://asset.kompas.com/crops/pf3-IXdvShqzIQUoCLqGt4QNGnk=/0x0:2400x1600/1200x800/data/photo/2022/03/31/62455e591e7de.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(214,48,49,0.1), rgba(0,0,0,0.3));
+            z-index: 1;
+        }
+
+        .breadcrumb {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+            color: rgba(255,255,255,0.9);
+            z-index: 2;
+        }
+
+        .breadcrumb a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            margin: 0 5px;
+            transition: color 0.3s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: white;
+        }
+
+        .hero-content {
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-content h1 {
+            font-size: 84px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            animation: slideInDown 1s ease-out;
+        }
+
+        .hero-content p {
+            font-size: 32px;
+            font-weight: 400;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            margin-bottom: 40px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .cta-btn {
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cta-primary {
+            background: linear-gradient(135deg, #d63031, #e74c3c);
+            color: white;
+            box-shadow: 0 4px 15px rgba(214,48,49,0.4);
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(214,48,49,0.5);
+        }
+
+        .cta-secondary {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-secondary:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+
+        /* Search Bar */
+        .search-section {
+            background: white;
+            padding: 30px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-top: -100px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .search-form {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr auto;
+            gap: 20px;
+            align-items: end;
+        }
+
+        .search-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .search-field label {
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .search-field input, 
+        .search-field select {
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+            width: 100%;
+        }
+
+        .search-field input:focus, 
+        .search-field select:focus {
+            outline: none;
+            border-color: #d63031;
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, #d63031, #e74c3c);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(214,48,49,0.3);
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(214,48,49,0.4);
+        }
+
+        /* Content Section */
+        .content-section {
+            background-color: white;
+            margin-top: 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Navigation Tabs */
+        .content-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f0f0f0;
+            background-color: #fafafa;
+            padding: 0 30px;
+            position: sticky;
+            top: 75px;
+            z-index: 100;
+        }
+
+        .nav-tabs {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .tab-item {
+            padding: 18px 25px;
+            text-decoration: none;
+            color: #666;
+            font-size: 15px;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tab-item:hover {
+            color: #d63031;
+            background-color: rgba(214,48,49,0.05);
+        }
+
+        .tab-item.active {
+            color: #d63031;
+            border-bottom-color: #d63031;
+            font-weight: 600;
+            background-color: rgba(214,48,49,0.05);
+        }
+
+        .content-dropdown {
+            color: #666;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 12px 16px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .content-dropdown:hover {
+            color: #d63031;
+            background-color: rgba(214,48,49,0.05);
+        }
+
+        /* Article Content */
+        .article-content {
+            padding: 50px 30px;
+            max-width: 1000px;
+        }
+
+        .intro-text {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #333;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .description-text {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: #1a365d;
+            margin: 50px 0 30px 0;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, #d63031, #e74c3c);
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            border-radius: 2px;
+        }
+
+        /* Attractions Grid - Fixed room cards */
+        .attractions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .attraction-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .attraction-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .attraction-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .attraction-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .attraction-card:hover .attraction-image img {
+            transform: scale(1.1);
+        }
+
+        .attraction-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(214,48,49,0.9);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .attraction-content {
+            padding: 25px;
+        }
+
+        .attraction-content h3 {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .attraction-content p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 18px;
+        }
+
+        .attraction-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            gap: 15px;
+        }
+
+        .attraction-type {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            color: #1976d2;
+            padding: 6px 16px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .attraction-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #ff9800;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .book-btn {
+            background: linear-gradient(135deg, #d63031, #e74c3c);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .book-btn:hover {
+            background: linear-gradient(135deg, #b71c1c, #d32f2f);
+            transform: translateY(-2px);
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            background: linear-gradient(135deg, #d63031, #e74c3c);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .newsletter-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .newsletter-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .newsletter-subtitle {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 15px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .newsletter-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #1a237e;
+            color: white;
+            padding: 80px 0 40px 0;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .footer-logo {
+            margin-bottom: 50px;
+        }
+
+        .tvdh-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #d63031, #e74c3c);
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(214,48,49,0.3);
+        }
+
+        .gb-text, 
+        .britain-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .union-jack {
+            font-size: 24px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 15px;
+        }
+
+        .footer-column ul li a {
+            color: #c5cae9;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+        }
+
+        .external-link {
+            font-size: 14px;
+        }
+
+        .social-links .social-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 8px 0;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: transform 0.3s ease;
+            color: #1a237e;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .language-selector {
+            margin-top: 15px;
+        }
+
+        .language-selector select {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            width: 100%;
+            max-width: 250px;
+            color: #333;
+        }
+
+        .footer-bottom {
+            border-top: 2px solid #3949ab;
+            padding-top: 30px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: #c5cae9;
+            font-size: 16px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #d63031, #e74c3c);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(214,48,49,0.4);
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 1000;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(214,48,49,0.5);
+        }
+
+        /* Loading animation */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #d63031;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .search-form {
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+            }
+            
+            .search-btn {
+                grid-column: 1 / -1;
+            }
+            
+            .hero-content h1 {
+                font-size: 60px;
+            }
+            
+            .hero-content p {
+                font-size: 24px;
+            }
+
+            .attractions-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 15px 20px;
+            }
+
+            .nav-left {
+                gap: 20px;
+            }
+
+            .nav-right {
+                gap: 15px;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .nav-right .nav-link {
+                display: none;
+            }
+
+            .hero {
+                background-attachment: scroll;
+            }
+
+            .hero-content h1 {
+                font-size: 48px;
+            }
+
+            .hero-content p {
+                font-size: 20px;
+                padding: 0 20px;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .search-form {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .content-nav {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px;
+            }
+
+            .nav-tabs {
+                overflow-x: auto;
+                width: 100%;
+                justify-content: flex-start;
+                padding-bottom: 10px;
+            }
+
+            .tab-item {
+                white-space: nowrap;
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+
+            .article-content {
+                padding: 30px 20px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .attractions-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                max-width: 100%;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .hero-content p {
+                font-size: 18px;
+            }
+
+            .cta-btn {
+                padding: 12px 24px;
+                font-size: 14px;
+            }
+
+            .search-form {
+                padding: 15px;
+            }
+
+            .article-content {
+                padding: 20px 15px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+                font-size: 18px;
+            }
+
+            .attraction-meta {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+
+            .attraction-rating {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="#" class="logo">
+                    <div class="logo-icon">V</div>
+                    Hotels.com
+                </a>
+                <a href="#" class="nav-item">
+                    Perjalanan ▼
+                </a>
+            </div>
+            
+            <div class="nav-right">
+                <span class="currency">IDR ▼</span>
+                <a href="#" class="nav-link">Founder</a>
+                <a href="#" class="nav-link">Dukungan</a>
+                <a href="#" class="nav-link">Perjalanan</a>
+                <a href="#" class="login-btn">Resepsionis</a>
+                <button class="mobile-menu-toggle">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="breadcrumb">
+            <a href="#">Indonesia</a> > 
+            <a href="#">United Kingdom</a> > 
+            <a href="#">England</a> > 
+            <a href="#">London</a>
+        </div>
+        
+        <div class="hero-content">
+            <h1>LONDON</h1>
+            <p>Jadikan perjalanan Anda semakin berharga dengan menginap di Via Dulcis</p>
+            <div class="hero-cta">
+                <a href="#rooms" class="cta-btn cta-primary">🏨 Find Rooms</a>
+                <a href="#attractions" class="cta-btn cta-secondary">🗺️ View Facilities</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="search-container">
+            <div class="search-form">
+                <div class="search-field">
+                    <label>City of Origin</label>
+                    <input type="text" placeholder="Palembang, Indonesia" value="Palembang">
+                </div>
+                <div class="search-field">
+                    <label>Check-in</label>
+                    <input type="date" id="checkin">
+                </div>
+                <div class="search-field">
+                    <label>Check-out</label>
+                    <input type="date" id="checkout">
+                </div>
+                <div class="search-field">
+                    <label>Tamu</label>
+                    <select>
+                        <option>2 dewasa, 0 anak</option>
+                        <option>1 dewasa, 0 anak</option>
+                        <option>2 dewasa, 1 anak</option>
+                        <option>2 dewasa, 2 anak</option>
+                    </select>
+                </div>
+                <button class="search-btn" onclick="searchRooms()">🔍 Find Rooms</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="content-section">
+        <div class="container">
+            <!-- Article Content -->
+            <div class="article-content">
+                <p class="intro-text">
+                   The Via Dulcis Hotel di London adalah hotel mewah bintang lima yang dikenal sebagai destinasi favorit para wisatawan kelas atas, pebisnis, hingga selebritas dunia. Berlokasi strategis di jantung kota London, hotel ini menghadirkan suasana elegan dengan sentuhan arsitektur klasik modern yang memikat. Tak heran jika The Via Dulcis Hotel menjadi pilihan utama bagi siapa pun yang menginginkan pengalaman menginap eksklusif, nyaman, dan penuh prestise di ibu kota Inggris.
+                </p>
+                
+                <p class="description-text">
+                    Sebagai hotel premium, The Via Dulcis Hotel menawarkan beragam fasilitas kelas dunia seperti spa dan wellness center mewah, kolam renang indoor yang luas, pusat kebugaran modern, serta restoran fine dining dengan menu internasional yang diciptakan oleh chef ternama. Tamu juga dapat menikmati layanan butler pribadi 24 jam, ruang pertemuan eksklusif, lounge mewah, hingga layanan transportasi kelas atas. Semua fasilitas ini dirancang untuk memastikan setiap tamu mendapatkan pengalaman tak terlupakan selama menginap.
+                </p>
+
+                <h2 class="section-title" id="rooms">ROOMS</h2>
+
+                <!-- Room Cards Grid -->
+                <div class="attractions-grid">
+                    <div class="attraction-card" onclick="showRoomDetail('deluxe-room')">
+                        <div class="attraction-image">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_UqkJGpZgbLxBItu-DpVkezV69VE0QrogVw&s" alt="Deluxe Room">
+                            <div class="attraction-badge">DELUXE</div>
+                        </div>
+                        <div class="attraction-content">
+                            <h3>Deluxe Room</h3>
+                            <p>Deluxe Room di The Via Dulcis Hotel menawarkan kenyamanan mewah dengan tempat tidur king size, desain elegan, minibar premium, serta kamar mandi marmer lengkap dengan bathtub. Cocok untuk tamu yang ingin menginap nyaman dan eksklusif.</p>
+                            <div class="attraction-meta">
+                                <span class="attraction-type">10JT/malam</span>
+                                <div class="attraction-rating">
+                                    ⭐ 4.8 
+                                </div>
+                            </div>
+                            <button class="book-btn" onclick="bookRoom('deluxe')">Pesan Sekarang</button>
+                        </div>
+                    </div>
+
+                    <div class="attraction-card" onclick="showRoomDetail('executive-suite')">
+                        <div class="attraction-image">
+                            <img src="https://www.kayak.co.id/rimg/himg/bd/fd/2b/leonardo-1112498-One_Bedroom_Suite_3_O-539764.jpg?width=1366&height=768&crop=true" alt="Executive Suite">
+                            <div class="attraction-badge">EXECUTIVE</div>
+                        </div>
+                        <div class="attraction-content">
+                            <h3>Executive Suite</h3>
+                            <p>Executive Suite menghadirkan ruang tidur dan ruang tamu terpisah dengan desain elegan, layanan 24 jam, dan pemandangan kota London. Cocok untuk pengalaman menginap super mewah.</p>
+                            <div class="attraction-meta">
+                                <span class="attraction-type">20JT/malam</span>
+                                <div class="attraction-rating">
+                                    ⭐ 4.7
+                                </div>
+                            </div>
+                            <button class="book-btn" onclick="bookRoom('executive')">Pesan Sekarang</button>
+                        </div>
+                    </div>
+
+                    <div class="attraction-card" onclick="showRoomDetail('presidential-suite')">
+                        <div class="attraction-image">
+                            <img src="https://www.kayak.co.id/rimg/himg/cb/e5/70/expediav2-146313-cbf7b5-239442.jpg?width=1366&height=768&crop=true" alt="Presidential Suite">
+                            <div class="attraction-badge">PRESIDENTIAL</div>
+                        </div>
+                        <div class="attraction-content">
+                            <h3>Presidential Suite</h3>
+                            <p>Presidential Suite adalah puncak kemewahan di The Via Dulcis Hotel dengan ruang super luas, private dining area, jacuzzi pribadi, serta akses eksklusif ke lounge VIP.</p>
+                            <div class="attraction-meta">
+                                <span class="attraction-type">30JT/malam</span>
+                                <div class="attraction-rating">
+                                    ⭐ 4.9
+                                </div>
+                            </div>
+                            <button class="book-btn" onclick="bookRoom('presidential')">Pesan Sekarang</button>
+                        </div>
+                    </div>
+
+                    <div class="attraction-card" onclick="showRoomDetail('royal-penthouse')">
+                        <div class="attraction-image">
+                            <img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/147E6/production/_90024938_suite212.jpg" alt="Royal Penthouse">
+                            <div class="attraction-badge">ROYAL</div>
+                        </div>
+                        <div class="attraction-content">
+                            <h3>Royal Penthouse</h3>
+                            <p>Royal Penthouse adalah kamar paling eksklusif di The Via Dulcis Hotel dengan pemandangan skyline London, private elevator, ruang spa pribadi, grand piano, dan teras outdoor luas.</p>
+                            <div class="attraction-meta">
+                                <span class="attraction-type">70JT/malam</span>
+                                <div class="attraction-rating">
+                                    ⭐ 5.0
+                                </div>
+                            </div>
+                            <button class="book-btn" onclick="bookRoom('royal')">Pesan Sekarang</button>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="section-title" id="facilities">FACILITIES</h2>
+                
+                <div class="tips-section">
+                    <div class="tip-card">
+                        <div class="tip-content">
+                            <h3>1. Fine Dining Restaurant</h3>
+                            <p>Nikmati kuliner kelas dunia yang disiapkan oleh chef berpengalaman internasional dengan menu fusion Asia-Eropa yang memanjakan lidah.</p>
+                        </div>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-content">
+                            <h3>2. Luxury Spa & Wellness</h3>
+                            <p>Spa mewah dengan treatment premium menggunakan produk organik terbaik untuk relaksasi dan peremajaan tubuh Anda.</p>
+                        </div>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-content">
+                            <h3>3. Indoor Swimming Pool</h3>
+                            <p>Kolam renang indoor berukuran olimpik dengan pemandangan kota London yang menakjubkan, tersedia 24 jam.</p>
+                        </div>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-content">
+                            <h3>4. Modern Fitness Center</h3>
+                            <p>Pusat kebugaran lengkap dengan peralatan terbaru dan personal trainer profesional untuk menjaga kebugaran Anda.</p>
+                        </div>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-content">
+                            <h3>5. 24-Hour Butler Service</h3>
+                            <p>Layanan butler pribadi 24 jam untuk memenuhi segala kebutuhan Anda selama menginap dengan standar pelayanan terbaik.</p>
+                        </div>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-content">
+                            <h3>6. Luxury Transportation</h3>
+                            <p>Layanan transportasi mewah dengan armada Rolls Royce dan Bentley untuk mobilitas eksklusif di seluruh London.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="newsletter-container">
+            <h2 class="newsletter-title">Stay Updated with The Via Dulcis Hotel</h2>
+            <p class="newsletter-subtitle">Jangan lewatkan promo eksklusif, event spesial, dan berita terbaru kami. Daftarkan email Anda sekarang untuk menerima newsletter resmi The Via Dulcis Hotel langsung ke inbox Anda.</p>
+            <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                <input type="email" class="newsletter-input" placeholder="Masukkan email Anda" required>
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <!-- TVDH Logo -->
+            <div class="footer-logo">
+                <div class="tvdh-logo">
+                    <span class="gb-text">THE</span>
+                    <div class="union-jack">VIA DULCIS</div>
+                    <span class="britain-text">HOTEL</span>
+                </div>
+            </div>
+
+            <!-- Footer Content -->
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About this site</h3>
+                    <ul>
+                        <li><a href="#" onclick="showModal('privacy')">Privacy Policy</a></li>
+                        <li><a href="#" onclick="showModal('cookies')">Cookies</a></li>
+                        <li><a href="#" onclick="showModal('accessibility')">Accessibility Statement</a></li>
+                        <li><a href="#" onclick="showModal('terms')">Terms of use</a></li>
+                        <li><a href="#" onclick="showModal('ugc-terms')">User Generated Content Terms</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Social</h3>
+                    <ul class="social-links">
+                        <li>
+                            <a href="https://www.instagram.com/viearevia?igsh=c3RxcHJ3Z3lzc3B5" target="_blank" class="social-link">
+                                <div class="social-icon instagram">📷</div>
+                                Instagram
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.facebook.com/viearevia" target="_blank" class="social-link">
+                                <div class="social-icon facebook">📘</div>
+                                Facebook
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.twitter.com/viearevia" target="_blank" class="social-link">
+                                <div class="social-icon twitter">✖️</div>
+                                X (Twitter)
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.youtube.com/viearevia" target="_blank" class="social-link">
+                                <div class="social-icon youtube">📺</div>
+                                YouTube
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-column language-column">
+                    <h3>Select language</h3>
+                    <div class="language-selector">
+                        <select onchange="changeLanguage(this.value)">
+                            <option value="en">English</option>
+                            <option value="id" selected>Bahasa Indonesia</option>
+                            <option value="fr">Français</option>
+                            <option value="es">Español</option>
+                            <option value="de">Deutsch</option>
+                            <option value="it">Italiano</option>
+                            <option value="ja">日本語</option>
+                            <option value="ko">한국어</option>
+                            <option value="zh">中文</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>VisitBritain & Hotels.com Partnership © 2025. All rights reserved. | Made with ❤️ for travelers worldwide</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" onclick="scrollToTop()">↑</button>
+
+    <!-- Loading Animation -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p>Loading amazing content...</p>
+    </div>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // Set default dates for search form
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            
+            document.getElementById('checkin').value = today.toISOString().split('T')[0];
+            document.getElementById('checkout').value = tomorrow.toISOString().split('T')[0];
+        });
+
+        // Search rooms function (fixed typo)
+        function searchRooms() {
+            const loading = document.getElementById('loading');
+            loading.style.display = 'block';
+            
+            // Simulate API call
+            setTimeout(() => {
+                loading.style.display = 'none';
+                document.getElementById('rooms').scrollIntoView({ behavior: 'smooth' });
+                alert('Mencari kamar terbaik untuk Anda... Dalam implementasi nyata, ini akan menampilkan hasil pencarian real-time!');
+            }, 2000);
+        }
+
+        // Book room function
+        function bookRoom(roomType) {
+            const roomNames = {
+                'deluxe': 'Deluxe Room',
+                'executive': 'Executive Suite',
+                'presidential': 'Presidential Suite',
+                'royal': 'Royal Penthouse'
+            };
+            
+            const prices = {
+                'deluxe': '10 Juta',
+                'executive': '20 Juta', 
+                'presidential': '30 Juta',
+                'royal': '70 Juta'
+            };
+            
+            const message = `Booking ${roomNames[roomType]} (${prices[roomType]}/malam)...\n\nDalam implementasi nyata, ini akan redirect ke halaman booking dengan:\n- Pilihan tanggal\n- Harga real-time\n- Informasi tamu\n- Payment gateway integration`;
+            
+            alert(message);
+        }
+
+        // Show room detail
+        function showRoomDetail(roomId) {
+            const roomNames = {
+                'deluxe-room': 'Deluxe Room',
+                'executive-suite': 'Executive Suite',
+                'presidential-suite': 'Presidential Suite',
+                'royal-penthouse': 'Royal Penthouse'
+            };
+            
+            const message = `Melihat detail ${roomNames[roomId]}...\n\nFeatures yang akan ditambahkan:\n- Galeri foto lengkap\n- Deskripsi detail fasilitas\n- Virtual tour 360°\n- Review tamu\n- Booking form\n- Live availability`;
+            
+            alert(message);
+        }
+
+        // Newsletter subscription
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('.newsletter-input').value;
+            alert(`Terima kasih! Email ${email} telah terdaftar untuk newsletter kami.\n\nAnda akan menerima:\n- Travel tips mingguan\n- Hotel deals eksklusif\n- Panduan destinasi baru\n- Promo spesial`);
+            event.target.reset();
+        }
+
+        // Language change
+        function changeLanguage(language) {
+            const languages = {
+                'en': 'English',
+                'id': 'Bahasa Indonesia', 
+                'fr': 'Français',
+                'es': 'Español',
+                'de': 'Deutsch',
+                'it': 'Italiano',
+                'ja': '日本語',
+                'ko': '한국어',
+                'zh': '中文'
+            };
+            
+            alert(`Changing language to ${languages[language]}...\n\nDalam implementasi nyata, ini akan:\n- Load content dalam bahasa yang dipilih\n- Update currency sesuai region\n- Adjust date format\n- Change UI text`);
+        }
+
+        // Show modal for footer links
+        function showModal(type) {
+            const modalContent = {
+                'privacy': 'Privacy Policy\n\nKami melindungi data pribadi Anda sesuai dengan GDPR dan regulasi privasi internasional.',
+                'cookies': 'Cookie Policy\n\nWebsite ini menggunakan cookies untuk meningkatkan pengalaman pengguna.',
+                'accessibility': 'Accessibility Statement\n\nKami berkomitmen membuat website ini accessible untuk semua pengguna.',
+                'terms': 'Terms of Use\n\nSyarat dan ketentuan penggunaan website Hotels.com dan VisitBritain.',
+                'ugc-terms': 'User Generated Content Terms\n\nKetentuan untuk konten yang dibuat oleh pengguna seperti review dan foto.'
+            };
+            
+            alert(modalContent[type] || 'Content not found');
+        }
+
+        // Back to top functionality
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Show/hide back to top button
+        window.addEventListener('scroll', function() {
+            const backToTop = document.querySelector('.back-to-top');
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add loading state to buttons
+        document.querySelectorAll('button, .cta-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                if (this.classList.contains('back-to-top')) return;
+                
+                const originalText = this.textContent;
+                this.style.opacity = '0.7';
+                this.style.pointerEvents = 'none';
+                this.textContent = 'Loading...';
+                
+                setTimeout(() => {
+                    this.style.opacity = '1';
+                    this.style.pointerEvents = 'auto';
+                    this.textContent = originalText;
+                }, 1000);
+            });
+        });
+
+        // Mobile menu toggle functionality
+        document.querySelector('.mobile-menu-toggle').addEventListener('click', function() {
+            const navRight = document.querySelector('.nav-right');
+            const links = navRight.querySelectorAll('.nav-link');
+            
+            links.forEach(link => {
+                if (link.style.display === 'block') {
+                    link.style.display = 'none';
+                } else {
+                    link.style.display = 'block';
+                    link.style.position = 'absolute';
+                    link.style.top = '100%';
+                    link.style.backgroundColor = 'white';
+                    link.style.padding = '10px';
+                    link.style.boxShadow = '0 2px 5px rgba(0,0,0,0.1)';
+                }
+            });
+        });
+
+        // Parallax effect for hero section (disabled on mobile)
+        if (window.innerWidth > 768) {
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const hero = document.querySelector('.hero');
+                if (hero) {
+                    hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+                }
+            });
+        }
+
+        // Auto-hide mobile navigation on scroll
+        let lastScrollTop = 0;
+        window.addEventListener('scroll', function() {
+            const st = window.pageYOffset || document.documentElement.scrollTop;
+            const header = document.querySelector('.header');
+            
+            if (st > lastScrollTop && st > 100) {
+                // Scrolling down
+                header.style.transform = 'translateY(-100%)';
+            } else {
+                // Scrolling up
+                header.style.transform = 'translateY(0)';
+            }
+            lastScrollTop = st <= 0 ? 0 : st;
+        });
+
+        // Initialize everything when page loads
+        window.addEventListener('load', function() {
+            console.log('The Via Dulcis Hotel website loaded successfully! 🏨');
+            
+            // Add fade-in animation to cards
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            document.querySelectorAll('.attraction-card, .tip-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'all 0.6s ease';
+                observer.observe(card);
+            });
+
+            // Add hover effects to cards
+            document.querySelectorAll('.attraction-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+
+        // Form validation
+        document.querySelector('.search-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const checkin = document.getElementById('checkin').value;
+            const checkout = document.getElementById('checkout').value;
+            
+            if (!checkin || !checkout) {
+                alert('Mohon lengkapi tanggal check-in dan check-out');
+                return;
+            }
+            
+            if (new Date(checkin) >= new Date(checkout)) {
+                alert('Tanggal check-out harus setelah tanggal check-in');
+                return;
+            }
+            
+            searchRooms();
+        });
+    </script>
+</body>
+</html>
